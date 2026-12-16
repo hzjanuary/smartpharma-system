@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { isEligibleForFefo, normalizeImportDate } from '../utils/inventory';
 import SalesChart from '../components/SalesChart';
+import InventoryProductImage from '../components/InventoryProductImage';
 import Sidebar from '../components/Sidebar';
 import { AI_URL, BACKEND_URL, requestJson } from '../utils/api';
 import { clearSessionUser, getSessionUser } from '../utils/session';
@@ -1405,10 +1406,7 @@ const StaffWorkspace = () => {
                         return (
                           <tr key={item.product_id}>
                             <td>
-                              <img className="product-thumb" src={item.displayImage} alt="" onError={(event) => {
-                                const image = event.currentTarget;
-                                if (!image.src.endsWith('/placeholder.svg')) image.src = '/placeholder.svg';
-                              }} />
+                              <InventoryProductImage item={item} isDemo={DEMO} />
                             </td>
                             <td className="mono">{item.product_code}</td>
                             <td className="cell-strong">{item.product_name}</td>
