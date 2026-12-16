@@ -7,6 +7,8 @@ import { AI_URL, BACKEND_URL, requestJson } from '../utils/api';
 import { clearSessionUser, getSessionUser } from '../utils/session';
 import './RoleWorkspace.css';
 
+const DEMO = import.meta.env.MODE === 'demo';
+
 const LOW_STOCK_THRESHOLD = 10;
 
 const defaultSummary = {
@@ -82,6 +84,7 @@ const normalizeHeader = (header) =>
     .replace(/\s+/g, '_');
 
 const parseSpreadsheetFile = async (file) => {
+  if (DEMO) throw new Error('Bản demo chỉ cho phép đọc dữ liệu mẫu.');
   const [XLSX, data] = await Promise.all([import('xlsx'), file.arrayBuffer()]);
   const workbook = XLSX.read(data, { type: 'array', raw: true });
   const firstSheetName = workbook.SheetNames[0];
@@ -168,7 +171,7 @@ const StaffWorkspace = () => {
   const [loadError, setLoadError] = useState('');
   const [isWorking, setIsWorking] = useState(false);
 
-  const user = getSessionUser();
+  const user = DEMO ? null : getSessionUser();
 
   const categoriesMap = useMemo(() => {
     const map = {};
@@ -830,7 +833,7 @@ const StaffWorkspace = () => {
     products: {
       eyebrow: 'Danh mục tồn kho · Staff',
       title: 'Quản lý hàng hóa & nhập xuất kho',
-      desc: 'Thêm, sửa, xóa sản phẩm, xuất kho thủ công hoặc xử lý nhập/xuất hàng loạt từ Excel/CSV.',
+      desc: DEMO ? 'Xem danh mục mẫu và thử tìm kiếm, lọc theo nhóm hàng hoặc tình trạng tồn kho.' : 'Thêm, sửa, xóa sản phẩm, xuất kho thủ công hoặc xử lý nhập/xuất hàng loạt từ Excel/CSV.',
     },
     'stockout-report': {
       eyebrow: 'Đối soát tồn kho · Ước tính',
@@ -847,14 +850,18 @@ const StaffWorkspace = () => {
 
       <Sidebar
         title="SmartPharma"
-        roleLabel="Staff Kho"
+        roleLabel={DEMO ? 'Khách demo' : 'Staff Kho'}
         roleTone="staff"
-        subtitle={user ? `Tài khoản: ${user.username}` : 'Nhân viên kho'}
+        subtitle={DEMO ? 'SmartPharma System' : user ? `Tài khoản: ${user.username}` : 'Nhân viên kho'}
         menuItems={menuItems}
-        onLogout={handleLogout}
+        onLogout={DEMO ? undefined : handleLogout}
       />
 
       <main className="ops-main" id="staff-main">
+        {DEMO && <aside className="demo-notice" aria-label="Giới hạn bản demo">
+          <strong>Bản demo · Dữ liệu giả lập</strong>
+          <span>Không cần đăng nhập. Chỉ xem dữ liệu mẫu; không kết nối nhà thuốc, hệ thống bán hàng hay cơ sở dữ liệu thật.</span>
+        </aside>}
         <header className="page-header">
           <div>
             <p className="page-header-eyebrow">{pageMeta.eyebrow}</p>
@@ -866,7 +873,7 @@ const StaffWorkspace = () => {
             <button type="button" className="btn btn-secondary" onClick={loadAll} disabled={isWorking}>
               {isWorking ? 'Đang đồng bộ...' : 'Làm mới dữ liệu'}
             </button>
-            {activeTab === 'products' ? (
+            {!DEMO && activeTab === 'products' ? (
               <button type="button" className="btn btn-primary" onClick={() => openModal()}>
                 + Thêm hàng hóa
               </button>
@@ -934,7 +941,7 @@ const StaffWorkspace = () => {
               <article className="kpi-card urgency-brand">
                 <div className="kpi-head">
                   <h2 className="kpi-label">Lượt nhập kho trong tuần</h2>
-                  <span className="kpi-tag">Ghi nhận DB</span>
+                  <span className="kpi-tag">{DEMO ? 'Phiếu mẫu' : 'Ghi nhận DB'}</span>
                 </div>
                 <p className="kpi-value">{summary.stats.new_orders}</p>
                 <p className="kpi-note">Số phiếu nhập ghi nhận từ history_import tuần hiện tại (không phải đơn POS).</p>
@@ -943,7 +950,7 @@ const StaffWorkspace = () => {
               <article className="kpi-card urgency-brand">
                 <div className="kpi-head">
                   <h2 className="kpi-label">Tổng nhập trong tháng</h2>
-                  <span className="kpi-tag">Thực nhập</span>
+                  <span className="kpi-tag">{DEMO ? 'Nhập mẫu' : 'Thực nhập'}</span>
                 </div>
                 <p className="kpi-value">{Number(summary.stats.monthly_import || 0).toLocaleString('vi-VN')}</p>
                 <p className="kpi-note">Tổng đơn vị đã nhập kho trong tháng dương lịch hiện tại.</p>
@@ -965,7 +972,7 @@ const StaffWorkspace = () => {
                   <div className="card-title-group">
                     <h2>Biến động nhập kho 7 ngày gần nhất</h2>
                     <p className="card-subtitle">
-                      Số liệu thực ghi nhận từ bảng lịch sử nhập kho theo từng ngày.
+                      {DEMO ? 'Dữ liệu minh họa từ phiếu nhập kho mẫu.' : 'Số liệu thực ghi nhận từ bảng lịch sử nhập kho theo từng ngày.'}
                     </p>
                   </div>
                   <span className="badge badge-neutral">7 ngày</span>
@@ -980,7 +987,7 @@ const StaffWorkspace = () => {
               <section className="card">
                 <div className="card-header">
                   <div className="card-title-group">
-                    <h2>Cảnh báo hạn dùng (CSDL kho)</h2>
+                    <h2>{DEMO ? 'Cảnh báo hạn dùng' : 'Cảnh báo hạn dùng (CSDL kho)'}</h2>
                     <p className="card-subtitle">Mặt hàng còn tồn đã hết hạn hoặc còn không quá 90 ngày.</p>
                   </div>
                   <span className="badge badge-warning">{(summary.expiry_alerts || []).length} mục</span>
@@ -1134,7 +1141,7 @@ const StaffWorkspace = () => {
             <div className="callout callout-info">
               <strong>Lưu ý vận hành FEFO:</strong> Bảng dưới đây tổng hợp gợi ý ưu tiên xuất kho theo quy tắc
               First Expiry, First Out. Hàng hết hạn chỉ xuất hiện trong cảnh báo, không nằm trong danh sách ưu tiên.
-              Danh sách được sắp xếp xác định và <strong>không tự động điều chỉnh số lượng tồn kho</strong> — mọi giao dịch xuất kho cần nhân viên kiểm tra thực tế và xác nhận qua nút Xuất thủ công.
+              {DEMO ? 'Bản demo không điều chỉnh tồn kho.' : <>Danh sách được sắp xếp xác định và <strong>không tự động điều chỉnh số lượng tồn kho</strong> — mọi giao dịch xuất kho cần nhân viên kiểm tra thực tế và xác nhận qua nút Xuất thủ công.</>}
             </div>
 
             {!fefoStatus.available ? (
@@ -1177,13 +1184,13 @@ const StaffWorkspace = () => {
                     <th>Hạn dùng</th>
                     <th className="num">Ngày còn lại</th>
                     <th>Mức rủi ro</th>
-                    <th>Thao tác thủ công</th>
+                    {!DEMO && <th>Thao tác thủ công</th>}
                   </tr>
                 </thead>
                 <tbody>
                   {filteredFefo.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="table-empty-cell">
+                      <td colSpan={DEMO ? 6 : 7} className="table-empty-cell">
                         Không có mặt hàng phù hợp với bộ lọc FEFO hiện tại.
                       </td>
                     </tr>
@@ -1203,7 +1210,7 @@ const StaffWorkspace = () => {
                               {riskKey} · {RISK_LABELS[riskKey] || riskKey}
                             </span>
                           </td>
-                          <td>
+                          {!DEMO && <td>
                             {matchedProduct ? (
                               <button
                                 type="button"
@@ -1216,7 +1223,7 @@ const StaffWorkspace = () => {
                             ) : (
                               <span className="cell-muted">Chỉ tham khảo</span>
                             )}
-                          </td>
+                          </td>}
                         </tr>
                       );
                     })
@@ -1229,7 +1236,7 @@ const StaffWorkspace = () => {
 
         {!isInitialLoading && activeTab === 'products' && (
           <>
-            <div className="split-even">
+            {!DEMO && <div className="split-even">
               <section className="card-subtle">
                 <div className="card-title-group">
                   <h3>Import sản phẩm từ Excel / CSV</h3>
@@ -1287,14 +1294,14 @@ const StaffWorkspace = () => {
                   </button>
                 </div>
               </section>
-            </div>
+            </div>}
 
             <section className="card">
               <div className="card-header">
                 <div className="card-title-group">
                   <h2>Danh sách hàng hóa trong kho</h2>
                   <p className="card-subtitle">
-                    Nhân viên được thêm, sửa, xóa và xuất kho sản phẩm. Danh mục chuẩn do Admin quản lý.
+                    {DEMO ? 'Kho giả lập chỉ đọc. Dùng bộ lọc bên dưới để thử luồng vận hành.' : 'Nhân viên được thêm, sửa, xóa và xuất kho sản phẩm. Danh mục chuẩn do Admin quản lý.'}
                   </p>
                 </div>
                 <span className="toolbar-meta">
@@ -1377,13 +1384,13 @@ const StaffWorkspace = () => {
                       <th className="num">Giá bán</th>
                       <th className="num">Tồn kho</th>
                       <th>Hạn dùng</th>
-                      <th>Thao tác</th>
+                      {!DEMO && <th>Thao tác</th>}
                     </tr>
                   </thead>
                   <tbody>
                     {filteredProducts.length === 0 ? (
                       <tr>
-                        <td colSpan={10} className="table-empty-cell">
+                        <td colSpan={DEMO ? 9 : 10} className="table-empty-cell">
                           {products.length === 0
                             ? 'Chưa có sản phẩm nào trong kho. Nhấn "Thêm hàng hóa" hoặc import CSV/Excel.'
                             : 'Không tìm thấy sản phẩm khớp bộ lọc hiện tại.'}
@@ -1413,7 +1420,7 @@ const StaffWorkspace = () => {
                               <span className={`badge ${qtyBadge}`}>{qty.toLocaleString('vi-VN')}</span>
                             </td>
                             <td className="mono">{item.expiry_date || '—'}</td>
-                            <td>
+                            {!DEMO && <td>
                               <div className="btn-row">
                                 <button
                                   type="button"
@@ -1440,7 +1447,7 @@ const StaffWorkspace = () => {
                                   Xóa
                                 </button>
                               </div>
-                            </td>
+                            </td>}
                           </tr>
                         );
                       })
@@ -1537,7 +1544,7 @@ const StaffWorkspace = () => {
       </main>
 
       {/* Add / Edit Product Modal */}
-      {showModal && (
+      {!DEMO && showModal && (
         <div
           className="modal"
           role="dialog"
@@ -1700,7 +1707,7 @@ const StaffWorkspace = () => {
       )}
 
       {/* Manual Stock-Out Modal */}
-      {stockOutTarget && (
+      {!DEMO && stockOutTarget && (
         <div
           className="modal"
           role="dialog"
@@ -1782,7 +1789,7 @@ const StaffWorkspace = () => {
       )}
 
       {/* Delete Confirmation Modal */}
-      {deleteTarget && (
+      {!DEMO && deleteTarget && (
         <div
           className="modal"
           role="dialog"

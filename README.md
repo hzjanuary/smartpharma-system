@@ -1,5 +1,7 @@
 # SmartPharma System
 
+[**Mở demo công khai / Open live demo**](https://smartpharma-system-demo.vercel.app) · Không cần tài khoản · Dữ liệu giả lập / Synthetic data
+
 Hệ thống quản lý kho dược phẩm nội bộ phục vụ chạy thử cục bộ, gồm **4 service lõi** và **1 service Telegram tùy chọn** chạy bằng Docker Compose:
 - **Frontend** React/Vite (`frontend/spsver1`)
 - **Backend** Node.js/Express với xác thực session cookie (`backend`)
@@ -171,3 +173,18 @@ Phân tầng mức rủi ro FEFO (xác định theo số ngày còn lại đến
 - **Không đăng nhập được sau lần chạy mới:** `02_demo.sql` không tạo sẵn user; cần thiết lập `DEMO_ADMIN_USERNAME` / `DEMO_ADMIN_PASSWORD` trong `.env` gốc và chạy `docker compose exec backend node scripts/bootstrap-manager.cjs`.
 - **Mất session khi gọi API:** kiểm tra `FRONTEND_ORIGIN=http://localhost:3000` và truy cập đúng qua `http://localhost:3000` (backend `:5000`, FEFO `:8000`).
 - **Gọi `POST /api/auth/register` hoặc `/api/admin` nhận 401/403:** cần đăng nhập bằng tài khoản có vai trò `manager`.
+
+## Bản demo trên trình duyệt (chỉ đọc)
+
+**[Mở bản demo SmartPharma](https://smartpharma-system-demo.vercel.app)** để xem dashboard nhân viên, tìm và lọc 12 SKU mẫu, xem cảnh báo hạn dùng, kiểm tra thứ tự ưu tiên FEFO và tải CSV xuất kho ước tính. Không cần tài khoản. Tất cả dữ liệu đều là giả lập, không có cơ sở dữ liệu thật, chatbot, gọi API hay thao tác ghi. Đây không phải hệ thống vận hành nhà thuốc thật hoặc công cụ tư vấn y tế.
+
+Để chạy đúng bản cùng chế độ ở máy cục bộ, dùng Node.js 20.19+ thuộc nhánh 20 hoặc Node.js 22.12+/24:
+
+```sh
+cd frontend/spsver1
+npm ci
+npm run build:demo
+npm run preview:demo -- --host 127.0.0.1
+```
+
+Bản demo chỉ dùng tệp tĩnh trong `frontend/spsver1/dist-demo/`; site công khai không tải backend hay cấu hình máy chủ. Lệnh `npm run build` thông thường vẫn tạo frontend đầy đủ tại `dist/` và cần backend đã cấu hình cùng phiên đăng nhập.
