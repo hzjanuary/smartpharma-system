@@ -1,0 +1,217 @@
+/* Cohesive muted mint/ink overrides for legacy AdminPage & ProductTable selectors */
+
+.admin-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--ink-900);
+}
+
+.main-admin {
+  flex: 1;
+  width: 100%;
+  padding: 20px 24px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  color: var(--ink-900);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.add-btn {
+  background: var(--brand-700);
+  border: 1px solid var(--brand-700);
+  border-radius: var(--radius-md);
+  padding: 9px 16px;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.add-btn:hover {
+  background: var(--brand-800);
+  border-color: var(--brand-800);
+}
+
+.loading {
+  padding: 16px;
+  color: var(--ink-500);
+}
+
+.error {
+  color: var(--danger-700);
+  padding: 12px 14px;
+  background: var(--danger-100);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+}
+
+.products-table,
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+}
+
+.products-table thead tr th,
+.admin-table thead tr th {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-500);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.products-table tbody tr td,
+.admin-table tbody tr td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e7efea;
+  vertical-align: middle;
+  color: var(--ink-700);
+}
+
+.cell-center {
+  text-align: center;
+}
+
+.product-img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.description-cell {
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface);
+  color: var(--ink-900);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.action-btn.edit {
+  background: var(--brand-50);
+  border-color: var(--border-strong);
+  color: var(--brand-800);
+}
+
+.action-btn.edit:hover {
+  background: var(--brand-100);
+}
+
+.action-btn.delete {
+  background: var(--danger-100);
+  border-color: var(--danger-border);
+  color: var(--danger-700);
+}
+
+.action-btn.delete:hover {
+  background: #f8d8dc;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 32, 28, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 720px;
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--ink-900);
+  font-size: 18px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--ink-500);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: var(--ink-900);
+}
+
+.upload-section {
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+}
+
+.preview-container {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-start;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  background: var(--bg-surface);
+}
+
+.img-preview-rect {
+  max-width: 100%;
+  max-height: 140px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}

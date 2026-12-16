@@ -1,0 +1,11 @@
+/* Global application styles are centralized in index.css, Login.css, and RoleWorkspace.css. */
+#root {
+  min-height: 100vh;
+}
+
+.app-loading {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  color: #475e55;
+}

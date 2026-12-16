@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+__pycache__
+*.py[cod]
+.venv
+venv
+.pytest_cache
+fluxclaw.log
+*.log
+.DS_Store
+Thumbs.db

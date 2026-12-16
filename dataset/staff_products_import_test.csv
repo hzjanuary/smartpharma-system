@@ -1,0 +1,3 @@
+﻿product_code,product_name,category_id,unit,purchase_price,selling_price,quantity,expiry_date,image,description
+DEMO-CSV-01,Goi vat tu mau CSV,1,Goi,8000,13000,12,2027-04-01,,Du lieu mo phong
+DEMO-CSV-02,Hop bao ho mau CSV,3,Hop,13000,19000,10,2027-06-01,,Du lieu mo phong
