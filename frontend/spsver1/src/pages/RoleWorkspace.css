@@ -746,6 +746,23 @@
   display: block;
 }
 
+
+.product-thumb-demo {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-thumb-atlas {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  object-fit: fill;
+}
+
+
 /* Inline Select in Table */
 .inline-select {
   padding: 5px 9px;
