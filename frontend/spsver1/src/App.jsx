@@ -2,10 +2,11 @@ import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 
-import Login from './pages/Login';
+const DEMO = import.meta.env.MODE === 'demo';
+const Login = DEMO ? null : lazy(() => import('./pages/Login'));
 import { getSessionUser } from './utils/session';
 
-const AdminWorkspace = lazy(() => import('./pages/AdminWorkspace'));
+const AdminWorkspace = DEMO ? null : lazy(() => import('./pages/AdminWorkspace'));
 const StaffWorkspace = lazy(() => import('./pages/StaffWorkspace'));
 
 const RoleProtectedRoute = ({ role, element }) => {
@@ -33,6 +34,9 @@ function App() {
   return (
     <Router>
       <Suspense fallback={<main className="app-loading" role="status">Đang tải bảng điều khiển…</main>}>
+        {DEMO ? (
+          <StaffWorkspace />
+        ) : (
         <Routes>
         <Route path="/" element={<RootRedirect />} />
         <Route path="/login" element={<Login />} />
@@ -43,6 +47,7 @@ function App() {
         <Route path="/staff" element={<RoleProtectedRoute role="staff" element={<StaffWorkspace />} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        )}
       </Suspense>
     </Router>
   );

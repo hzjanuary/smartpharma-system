@@ -87,9 +87,9 @@ const Sidebar = ({
 
         <div className="ops-topbar-right">
           {subtitle ? <span className="ops-user-chip">{subtitle}</span> : null}
-          <button type="button" className="ops-logout-btn" onClick={onLogout}>
+          {onLogout && <button type="button" className="ops-logout-btn" onClick={onLogout}>
             Đăng xuất
-          </button>
+          </button>}
           <button
             type="button"
             className="ops-mobile-toggle"
@@ -151,7 +151,7 @@ const Sidebar = ({
           </div>
           <div className="ops-nav-mobile-footer">
             {subtitle ? <span className="ops-mobile-user">{subtitle}</span> : null}
-            <button
+            {onLogout && <button
               type="button"
               className="ops-mobile-logout"
               onClick={() => {
@@ -160,7 +160,7 @@ const Sidebar = ({
               }}
             >
               Đăng xuất hệ thống
-            </button>
+            </button>}
           </div>
         </nav>
       ) : null}
