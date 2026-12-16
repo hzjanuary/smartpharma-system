@@ -34,10 +34,7 @@ const Sidebar = ({
       <div className="ops-topbar-inner">
         <div className="ops-brand-group">
           <span className="ops-brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" strokeWidth="1.7" />
-              <path d="M12 7V17M7 12H17" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-            </svg>
+            <img src="/smartpharma-mark.svg" width="34" height="34" alt="" />
           </span>
           <div className="ops-brand-text">
             <span className="ops-brand-title">{title}</span>
