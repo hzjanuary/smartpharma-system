@@ -2,6 +2,10 @@
 
 [**Mở demo công khai / Open live demo**](https://smartpharma-system-demo.vercel.app) · Không cần tài khoản · Dữ liệu giả lập / Synthetic data
 
+![SmartPharma browser demo showing the FEFO risk filter, SKU search, and estimated outbound report](https://raw.githubusercontent.com/hzjanuary/oss-demo-media/593e7e025c1d79f7da7bd0e322383cdb3ccc3928/smartpharma/usage.gif)
+
+*Captured in the live read-only demo with synthetic data: filter FEFO risk, search SKUs, and view the estimated outbound report. No stock changes or accounts.*
+
 Hệ thống quản lý kho dược phẩm nội bộ phục vụ chạy thử cục bộ, gồm **4 service lõi** và **1 service Telegram tùy chọn** chạy bằng Docker Compose:
 - **Frontend** React/Vite (`frontend/spsver1`)
 - **Backend** Node.js/Express với xác thực session cookie (`backend`)
